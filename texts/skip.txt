@@ -1,0 +1,37 @@
+# Texts scan.mjs finds that nobody reads in a page, or that stay the same in every language. One regular expression a line.
+^\{\}(px| usage)? \{\}$
+!important
+^(XMLHttpRequest|Content-Type|Aa|dalTLDpSugct\?|Mgjpqy.*|W1kFq9.*|k3Nf8Q.*|q8V2mR.*|is-active|df -h|container_pid_limit)$
+^(iframe\[|input, textarea|:is\(|rgba\(|1px solid|brightness|\{\}px)
+^(text-|mt-|mb-|px-|flex |min-w|col-span|underline |cursor-|truncate|font-header|data-\[)
+^[a-z]+ ?"\{\}"(, column "\{\}"| visibility| badge)?$
+^\{\}, event "\{\}"$
+^\{\} layers?$
+^(Unknown (slot|form|extension table)|Duplicate (?!in place)|Invalid (screen|or duplicate|implementation|extension id)|Missing (implementation|visibility|navigation)|Undeclared|Screen "|View "|The "\{\}" form needs|Table columns require|Extension registration|The id path|setup\(\)|bundle |this extension needs)
+^screen "\{\}" 
+rendered (outside of its|without its) 
+^Render Default|^A required number input
+^(auth success|token expir|daemon (message|error)|install (output|started|completed)|console output|transfer (logs|status)|backup (restore )?completed|send (command|logs|stats)|set state)$
+^(you need to agree|\(gsl|\(account|steamcmd|0x202|pthread_create failed$|failed to create thread|unable to create (new )?(native )?thread|exception in thread|minecraft 1\.|unsupported major|has been compiled)
+container@pterodactyl|^\{\}(Server marked|Transfer has failed)
+^(filter|memo|name|host|port|username|password|extensions|confirm|startup|description|rules|short|long|source|target|ip|alias|ports|fqdn|scheme|public|memory|disk|games|reservations|cpu|threads|swap|io|image|user|encryption|slug|color|locale|language|email|suspended|system|ignored|home|mode|minute|hour|month|enabled|action|payload|permissions\.\{\}|environment\.\{\}|<strong>.*|create)$
+^(Diff|Dockerfile|Git Markdown|Golang|Lua|Markdown|MariaDB|MS SQL|MySQL|Nginx|PostgreSQL|Pug|Python|Ruby|Rust|Sass|Shell|SQLite|Vue)$
+^(Meta|Control|Ctrl)\+
+^(SHA256:|sftp://|/home/container|/etc/|\.env|\.pteroignore|PTERODACTYL_|MAIL_DRIVER|APP_ENV|php artisan|ghcr\.io)
+^(Badge|Button|Card|Code|Label|Spinner|Stat|Alert|Dialog|Tooltip|Input|Checkbox|Switch|Empty|Pterodactyl|Pterodactyl&reg;|Pterodactyl Software|GitHub|CPU|MiB|KiB|GiB|TiB|Bytes|0 / 0 Bytes|0 Bytes|\{\}MiB|&infin;|Wings \{\}|FQDN|Endpoint)$
+^(Deploy script|Home Assistant|Laptop|Build server|Survival( Tests)?|Creative|Lobby|Java \d+|Server Jar File|The name of the server jarfile.*|Minecraft Version|The version of Minecraft.*|Auto Update|Update the server on every start\.|Build Number|Support|Tickets)$
+^(Unable to|The) \{\} (\{\}|has been \{\}\.)$|^\{\} has been \{\}\.$|^No (matching )?\{\}( yet)?$|^No \{\} match
+# php
+^(SELECT|CREATE|DROP|GRANT|FLUSH|SHOW|WITH MAX|LOWER|CONCAT|COALESCE|IFNULL|DO NOT EDIT)
+^(Manifest|Theme setting (names|options|tokens|attributes)|Theme "|Navigation "|Screen "|View overrides|A theme cannot|Only a package|Extension "\{\}" (can|cannot|declares|requires|has (a|no|not)|ships)|Icon "|Tailwind|Archive \{\}|A (number|toggle|select) setting|Resource \[|Scheduled task "|Cannot (use|transform)|An ACL|Application API requests|Expected allocation)
+no upload_id|S3 compatible|unknown disk driver|Vite manifest|authenticated user\.$|non-empty "size"|already marked as completed|completed state\.|Requesting node|Authorization header|^You are not authorized|^Server is not being transferred|valid server identifier|JSON data passed|^\{\} (\{\} \(the panel|\(bundled)|^\{\}::
+^(High performance|Minecraft Java|File Transfer|CurseForge|Shared (Mods|mod files)|A softer panel|Corner radius|Compact spacing|Shown in place of the panel name|Automatically generated node)
+"connection refused"|for invalid was invalid
+\{\}(name|user!|user\.|app\.name\.)$|^Hello \{\}user
+^The \{\} (values|path) |^The extensions field|^Authorizing its|^Validating its|^Reading its|entry "\{\}" is not a valid Docker|query exception|only wrap action
+\x1b|\u001b
+^\$\{|^\{\}$|^[a-z-]+: ?[a-z0-9]+;
+^(ddd|token expiring|token expired)
+^(This endpoint requires|You are attempting to use an application API key|This account does not have permission to access the API|This API key does not have|This IP address|The request did not contain a valid IP|You do not have permission to (access SFTP|view server transfer)|Authorization credentials|The authentication token provided is not|A non-empty|The configured backup|The backup requested references)
+^(The catalog egg does not have an official|The requested server does not have an egg|"\{\}" is not an installed theme|Could not parse provided|The node tag '|A query exception|The panel cannot write)
+^\x00

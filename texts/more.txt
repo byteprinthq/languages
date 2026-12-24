@@ -1,0 +1,94 @@
+control
+console
+start
+stop
+restart
+user
+create
+read
+read-content
+update
+delete
+file
+archive
+sftp
+backup
+download
+restore
+allocation
+startup
+docker-image
+database
+view-password
+view_password
+schedule
+settings
+rename
+reinstall
+activity
+websocket
+connect
+Hello {}!
+Hello {}.
+Username: {}
+Email: {}
+Server Name: {}
+You are receiving this email because an account has been created for you on {}.
+Regards,
+Hello!
+Whoops!
+If you're having trouble clicking the "{}" button, copy and paste the URL below into your web browser:
+© {} {}. All rights reserved.
+Account Created
+Added To Server
+Removed From Server
+Server Installed
+The page you were looking for could not be found.
+Not Found
+Unauthenticated.
+Server Error
+Too Many Attempts.
+Clear
+Host
+Port
+The {} field must be a string.
+The {} field must be an integer.
+The {} field must be a valid email address.
+cron minute
+file name
+root directory
+allocation id
+node id
+egg id
+owner id
+startup variables
+docker image
+environment
+one-time code
+remote
+value
+permission
+language
+in a few seconds
+English
+Arabic
+German
+French
+Spanish
+Russian
+Chinese
+{} allocations
+1 allocation
+All rights reserved.
+{}h {}m {}s
+{}d {}h {}m
+Notifications alt+T
+v{} · by {}
+Applications
+Starting
+Running
+Stopping
+n/a
+{} Bytes
+Next run at: {}
+Last run at: {}

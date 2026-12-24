@@ -1,0 +1,44 @@
+/* Only loaded for languages written from right to left. What the mirrored style sheets (src/early/mirror.ts) cannot know. */
+
+/* Joined letters fall apart with space between them. */
+.langs-rtl:is(:lang(ar), :lang(fa), :lang(ur)) * { letter-spacing: 0 !important; }
+
+/* Arrows that point along the reading direction. */
+.langs-rtl :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-chevrons-left, .lucide-chevrons-right, .lucide-arrow-left, .lucide-arrow-right, .lucide-log-in, .lucide-log-out, .lucide-send, .lucide-list, .lucide-undo, .lucide-undo-2, .lucide-redo, .lucide-redo-2, .lucide-reply, .lucide-external-link, .lucide-square-arrow-out-up-right, .lucide-panel-left, .lucide-panel-right):not([class*='rtl:'], [class*='rotate-']) { scale: -1 1; }
+/* An opened arrow points down, whichever side it came from. */
+.langs-rtl [aria-expanded='true'] > :is(.lucide-chevron-left, .lucide-chevron-right) { scale: none; }
+
+/* Sizes, addresses, paths, sentences without a translation: marked by the part that translates. */
+.langs-rtl .langs-ltr { direction: ltr; unicode-bidi: isolate; }
+@layer base { .langs-rtl .langs-ltr { text-align: -webkit-match-parent; text-align: match-parent; } }
+
+/* Code, commands, addresses and what the server says never turn round. */
+.langs-rtl :is(code, pre, kbd, samp, canvas, .cm-editor, [class*='xterm'], .font-mono:not(:has(*))) { direction: ltr; unicode-bidi: isolate; }
+.langs-rtl :is(pre, .cm-editor) { text-align: left; }
+.langs-rtl :is(input:not([type='checkbox'], [type='radio'], [type='file'], [type='range']), textarea) { unicode-bidi: plaintext; text-align: right; }
+.langs-rtl :is(input[type='email'], input[type='url'], input[type='number'], input[type='password'], input[type='tel'], .font-mono:is(input, textarea)):not(:placeholder-shown) { direction: ltr; text-align: right; }
+.langs-rtl textarea.font-mono { text-align: left; }
+/* The command line belongs to the console above it. */
+.langs-rtl input.bg-terminal.pl-10 { direction: ltr; text-align: left; padding-left: 2.5rem; padding-right: 1rem; }
+.langs-rtl input.bg-terminal.pl-10 + div { left: 0; right: auto; }
+.langs-rtl input.bg-terminal.pl-10 + div svg { scale: none; }
+
+/* A path reads from left to right, but its row begins on the right: first the box above the boxes of the files (or its gap), then the path. */
+.langs-rtl .langs-path { inline-size: fit-content; max-inline-size: 100%; }
+.langs-rtl .langs-path > :is([role='checkbox'], .w-12):first-child { order: 1; }
+
+/* Hidden words for screen readers in a long menu would make the page itself wider. */
+.langs-rtl .overflow-x-auto { position: relative; }
+.langs-rtl .langs-box { direction: rtl; }
+/* What does not fit is cut at the end of an address, not at its beginning. */
+.langs-rtl .truncate:has(> bdi.langs-ltr:only-child) { direction: ltr; text-align: right; }
+/* The command line of other themes. */
+.langs-rtl .bg-terminal:has(> input), .langs-rtl .bg-terminal > input { direction: ltr; text-align: left; }
+/* Fixed-width fonts have no joined Arabic letters: the hint gets the font of the page, what is typed keeps its own. */
+.langs-rtl :is(input, textarea)::placeholder { font-family: var(--font-sans, system-ui, sans-serif); unicode-bidi: plaintext; }
+/* Lines the page writes into the console about the server are sentences, not output: their full stop belongs at their end. */
+.langs-rtl .cmdt-row[data-own] .cmdt-text { font-family: var(--font-sans, system-ui, sans-serif); unicode-bidi: plaintext; }
+
+/* The panel puts the sign that closes a dialog on the right in every language, beside the title in Arabic. It belongs at the end of the line. */
+.langs-rtl [data-ui='dialog'][data-part='close'] { right: auto; left: 0; }
+.langs-rtl [data-ui='dialog'][data-part='title'] { padding-right: 0; padding-left: 2.5rem; }

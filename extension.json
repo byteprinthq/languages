@@ -1,0 +1,35 @@
+{
+  "id": "languages",
+  "name": "Languages",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "The whole panel in seven languages, right to left for Arabic, and every text yours to change.",
+  "provider": "Languages\\LanguagesProvider",
+  "autoload": {
+    "Languages\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "langs",
+    "screens": [
+      {
+        "id": "main",
+        "area": "admin",
+        "path": "languages",
+        "nav": {
+          "label": "Languages",
+          "icon": "languages",
+          "order": 60
+        }
+      }
+    ]
+  }
+}
