@@ -26,11 +26,16 @@ final class SpeakLanguage
             config(['app.locale' => $code]);
         }
 
-        if ($request->isMethod('GET') && $request->is('locales/locale.json') && ($answer = Locales::answer($request, app('translator')->getLoader())) !== null) {
+        $words = $request->is('locales/locale.json');
+        if ($words && $request->isMethod('GET') && ($answer = Locales::answer($request, app('translator')->getLoader())) !== null) {
             return $answer;
         }
 
         $response = $next($request);
+        // The panel's own answer says "public" although a session cookie comes with it: only the browser that asked may keep it.
+        if ($words && $response->headers->hasCacheControlDirective('public')) {
+            $response->setPrivate();
+        }
         if ($request->isMethod('GET') && str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
             rescue(fn () => $this->speak($response, $user instanceof User));
         }

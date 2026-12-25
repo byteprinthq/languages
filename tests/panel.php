@@ -126,6 +126,12 @@ try {
         $is("$two are both there", ['语言', 'Language'], array_column(array_column($json(), 'ext-languages::ui'), 'language'));
     }
     $is('one group with a revision may be kept', true, $ask(null, 'GET', '/locales/locale.json', ['locale' => 'ar en', 'namespace' => 'ext-languages::ui', 'revision' => str_repeat('a', 32)]) === 200 && str_contains((string) $last->headers->get('Cache-Control'), 'max-age=3600'));
+    // What every page of the panel waits for. Only the activity log has the owner's texts, and these count at once.
+    foreach ([['translation', 'abc', true], ['strings', 'abc', true], ['translation', '', false], ['activity', 'abc', false], ['activity translation', 'abc', false], ['translation ext-languages::ui', 'abc', false]] as [$groups, $hash, $kept]) {
+        $is("kept by the browser: $groups with hash \"$hash\"", $kept, $ask(null, 'GET', '/locales/locale.json', ['locale' => 'ar en', 'namespace' => $groups, 'hash' => $hash]) === 200 && str_contains((string) $last->headers->get('Cache-Control'), 'max-age=3600'));
+        // It comes with a session cookie, so nothing in front of the panel may keep it for others.
+        $is("kept for nobody else: $groups with hash \"$hash\"", false, str_contains((string) $last->headers->get('Cache-Control'), 'public'));
+    }
     $ask(null, 'GET', '/locales/locale.json', ['locale' => 'ar en', 'namespace' => 'ext-languages::ui']);
     $is('without one it is asked for again', false, str_contains((string) $last->headers->get('Cache-Control'), 'max-age'));
     $is('and not sent twice', 304, $ask(null, 'GET', '/locales/locale.json', ['locale' => 'ar en', 'namespace' => 'ext-languages::ui'], headers: ['HTTP_IF_NONE_MATCH' => (string) $last->headers->get('ETag')]));

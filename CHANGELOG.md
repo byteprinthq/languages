@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- The panel's own words are kept by the browser, by the panel's own rule. Before, every page in every language waited for the panel to answer that nothing had changed
+- The words of the pages are kept only by the browser that asked for them. Before, the answer allowed a cache in front of the panel, shared by several people, to keep it too, although a session cookie comes with it. This could only matter where such a cache is in use and also keeps cookies; we know of nobody who was affected
+
 ## 1.0.2
 
 - In every language but English the pages of the panel stand much sooner: how a line of text is laid out is only asked where it decides something. Before, the browser worked out the whole page again for each line, on a panel with many extensions for about a second

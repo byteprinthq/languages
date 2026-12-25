@@ -37,16 +37,29 @@ final class Locales
         }
 
         $json = new JsonResponse($all, 200, [
-            // The page puts the revision of an extension's words into the address, so that answer may be kept. The others can
-            // change whenever an owner changes a text: the browser asks again and mostly hears "not changed".
-            'Cache-Control' => count($groups) === 1 && str_contains($groups[0], '::') && preg_match('/^[a-f0-9]{32}$/D', $request->string('revision')->toString()) === 1
-                ? 'public, max-age=3600, stale-while-revalidate=86400'
-                : 'no-cache',
+            'Cache-Control' => self::kept($groups, $request) ? 'private, max-age=3600, stale-while-revalidate=86400' : 'no-cache',
         ], JSON_UNESCAPED_UNICODE);
         $json->setEtag(hash('sha256', (string) $json->getContent()));
         $json->isNotModified($request);
 
         return $json;
+    }
+
+    /**
+     * The panel's own rule: its words change with its build, whose number is in the address, and those of an extension with their
+     * revision there. Only the activity log also has the owner's texts, which count at once: that one the browser asks for again
+     * and mostly hears "not changed". Every page of the panel waits for "translation", so that one must not start the panel each time.
+     *
+     * @param  list<string>  $groups
+     */
+    private static function kept(array $groups, Request $request): bool
+    {
+        $extensions = array_filter($groups, static fn (string $one): bool => str_contains($one, '::'));
+
+        return ! in_array('activity', $groups, true) && match (count($extensions)) {
+            0 => $request->string('hash')->toString() !== '',
+            default => count($groups) === 1 && preg_match('/^[a-f0-9]{32}$/D', $request->string('revision')->toString()) === 1,
+        };
     }
 
     /** @return non-empty-list<string>|null "ar+en": the plus arrives as a space */
