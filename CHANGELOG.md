@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- In every language but English the pages of the panel stand much sooner: how a line of text is laid out is only asked where it decides something. Before, the browser worked out the whole page again for each line, on a panel with many extensions for about a second
+
 ## 1.0.1
 
 - The browser's back button leads from the texts of a language back to the languages, and a reload stays with the language.

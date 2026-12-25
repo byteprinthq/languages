@@ -99,3 +99,17 @@ test('the entries of a menu are measured from its beginning', () => {
     assert.equal(mirrored(row, new DOMRect(520, 0, 80, 40)).right, 180);
     assert.ok(mirrored(row, new DOMRect(-60, 0, 80, 40)).right > row.right);
 });
+test('the styles of the page are only asked for where the answer decides something', async () => {
+    // Each question after a change of words makes the browser work out the whole page again: with many extensions that was a second.
+    const real = window.getComputedStyle;
+    let asked = 0;
+    globalThis.getComputedStyle = window.getComputedStyle = (...all) => (asked++, real.apply(window, all));
+    const line = '<p>Servers</p><p><span>x</span> Settings <b>y</b></p><div>14 Dateien</div>';
+    await show(`<section>${line.repeat(50)}</section>`);
+    assert.equal(asked, 0);
+    // Only a line of Latin letters and signs with more elements in it needs to know whether these stand beside each other.
+    const [words, boxes] = [await show('<p>10.0.0.1:25565 <b>tcp</b></p>'), await show('<p style="display:flex">10.0.0.1:25565 <b>tcp</b></p>')];
+    assert.ok(asked > 0);
+    assert.deepEqual([words.classList.contains('langs-ltr'), boxes.classList.contains('langs-ltr')], [true, false]);
+    globalThis.getComputedStyle = window.getComputedStyle = real;
+});

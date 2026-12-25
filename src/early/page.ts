@@ -173,7 +173,7 @@ export class Page {
         // "0.8 GiB" with "/ 4 GiB" in a box of its own behind it: the slash stays between the two.
         const limit = this.#words.rtl && sources.length === 1 && /^\s*\/\s+(\d.*)$/s.exec(sources[0]!);
         if (limit) return full[0]!.forEach((node, place) => this.#show(node, place ? '' : `/ ${this.#words.size(limit[1]!) ?? `\u2066${limit[1]}\u2069`}`));
-        if (!sources.some((one) => /\p{L}/u.test(one))) return void this.#direction(element, this.#inline(element), sources);
+        if (!sources.some((one) => /\p{L}/u.test(one))) return void this.#direction(element, sources);
         const sure = element.closest(OURS) !== null;
         const known = (source: string) => (this.#named(element, source) ? null : this.#known(source, sure));
         const whole = known(sources.join(ELEMENT));
@@ -187,7 +187,7 @@ export class Page {
             const end = /\s*$/.exec(source)![0];
             run.forEach((node, place) => this.#show(node, place ? '' : `${start && !/^\s/.test(text) ? start : ''}${text}${end && !/\s$/.test(text) ? end : ''}`));
         });
-        this.#direction(element, this.#inline(element), sources);
+        this.#direction(element, sources);
         const box = this.#words.rtl && element.parentElement?.closest('bdi:not([dir], .langs-box)');
         if (box && /[\u0590-\u08ff]/.test(element.textContent ?? '')) {
             box.classList.remove('langs-ltr');
@@ -224,10 +224,11 @@ export class Page {
     }
 
     /** In a right-to-left page, sizes, addresses, paths and English sentences would get their signs on the wrong side. */
-    #direction(element: Element, alone: boolean, sources: string[]): void {
+    #direction(element: Element, sources: string[]): void {
         if (!this.#words.rtl) return;
         const text = element.textContent ?? '';
-        const latin = alone && sources.length > 0 && !/[|·]\s*$/.test(text) && !/[\u0590-\u08ff]/.test(text) && /[\d.,:;/\\%()[\]_@#!?*+-]/.test(text) && /[\dA-Za-z]/.test(text);
+        // How the element is laid out comes last: to know it the browser works out the styles of the whole page again, and the words before it have just changed.
+        const latin = sources.length > 0 && !/[|·]\s*$/.test(text) && !/[\u0590-\u08ff]/.test(text) && /[\d.,:;/\\%()[\]_@#!?*+-]/.test(text) && /[\dA-Za-z]/.test(text) && this.#inline(element);
         if (latin !== element.classList.contains('langs-ltr')) element.classList.toggle('langs-ltr', latin);
     }
 }
