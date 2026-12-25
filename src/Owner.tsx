@@ -6,13 +6,14 @@ import { base, http, say, why, type Language, type Overview } from './api';
 import Flag from './Flag';
 import Texts from './Texts';
 import { useWords } from './words';
+import { useStep } from './step';
 
 const KEY = ['ext-langs', 'overview'];
 
 export default function Owner() {
     const { t, locale } = useWords();
     const cache = useQueryClient();
-    const [open, setOpen] = useState<string | null>(null);
+    const [open, setOpen] = useStep<string | null>(null, (code) => code ?? '', (code) => code);
     const [adding, setAdding] = useState(false);
     const [moving, setMoving] = useState(false);
     const [code, setCode] = useState('');

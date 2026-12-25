@@ -25,8 +25,11 @@ final class LanguagesProvider extends ExtensionProvider
     {
         $this->loadExtensionTranslations();
         $this->loadExtensionMigrations();
-        $this->registerApiRoutes();
-        $this->registerWebRoutes($this->extensionPath('routes', 'web.php'));
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+            $this->registerWebRoutes($this->extensionPath('routes', 'web.php'));
+        }
 
         // The panel lists the folders of resources/lang as its languages; ours join them there.
         $this->app->extend('files', fn ($files): LanguageFolders => new LanguageFolders(fn (): array => $this->app->make(Catalog::class)->codes()));

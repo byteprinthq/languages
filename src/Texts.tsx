@@ -116,7 +116,7 @@ export default function Texts({ language, back, remove }: { language: Language; 
                     </nav>
                 )}
             </div>
-            <Dialog open={editing !== null} onClose={() => setEditing(null)} title={t('edit')}>
+            <Dialog open={editing !== null} onClose={() => setEditing(null)} title={t('edit')} preventExternalClose={editing !== null && text !== (editing.own ?? editing.ours ?? '')}>
                 {editing && (
                     <form className='langs-stack' translate='no' onSubmit={(event) => { event.preventDefault(); void save(text); }}>
                         <div>

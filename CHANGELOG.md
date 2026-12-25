@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- The browser's back button leads from the texts of a language back to the languages, and a reload stays with the language.
+- A translation you are typing is no longer lost by the Escape key or a press beside the window.
+- When the language picked on the sign-in page cannot be saved, signing in works all the same.
+- Every page of the panel starts faster: the addresses of Languages are only read when somebody asks for them
+
 ## 1.0.0
 
 - The panel in Arabic, German, French, Spanish, Russian and Simplified Chinese, next to English

@@ -43,7 +43,8 @@ final class Choice
     {
         $chosen = $this->request->cookies->get(self::COOKIE);
         if ($event->user instanceof User && $this->request->cookies->get(self::FRESH) === '1' && in_array($chosen, $this->catalog->codes(), true)) {
-            $this->remember($event->user, $chosen);
+            // Whatever happens to the choice, the person is signed in.
+            rescue(fn () => $this->remember($event->user, $chosen));
         }
     }
 
