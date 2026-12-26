@@ -228,7 +228,7 @@ export class Page {
         if (!this.#words.rtl) return;
         const text = element.textContent ?? '';
         // How the element is laid out comes last: to know it the browser works out the styles of the whole page again, and the words before it have just changed.
-        const latin = sources.length > 0 && !/[|·]\s*$/.test(text) && !/[\u0590-\u08ff]/.test(text) && /[\d.,:;/\\%()[\]_@#!?*+-]/.test(text) && /[\dA-Za-z]/.test(text) && this.#inline(element);
+        const latin = sources.length > 0 && !/[|·]\s*$/.test(text) && !/[\u0590-\u08ff\u200f]/.test(text) && /[\d.,:;/\\%()[\]_@#!?*+-]/.test(text) && /[\dA-Za-z]/.test(text) && this.#inline(element);
         if (latin !== element.classList.contains('langs-ltr')) element.classList.toggle('langs-ltr', latin);
     }
 }

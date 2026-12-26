@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- In Arabic a date that stands alone, such as the day above a list of logs, is no longer turned left to right and read backwards
+
 ## 1.0.3
 
 - The panel's own words are kept by the browser, by the panel's own rule. Before, every page in every language waited for the panel to answer that nothing had changed

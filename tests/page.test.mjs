@@ -113,3 +113,27 @@ test('the styles of the page are only asked for where the answer decides somethi
     assert.deepEqual([words.classList.contains('langs-ltr'), boxes.classList.contains('langs-ltr')], [true, false]);
     globalThis.getComputedStyle = window.getComputedStyle = real;
 });
+// Written by the browser itself, as the extensions of the panel do it.
+const day = new Date(2026, 11, 24, 14, 5);
+const written = (locale, options, to) => { const form = new Intl.DateTimeFormat(locale, options); return to ? form.formatRange(day, to) : form.format(day); };
+const turned = async (text) => (await show(`<h3>${text}</h3>`)).classList.contains('langs-ltr');
+
+test('dates and amounts written for Arabic keep the direction of the page', async () => {
+    const later = new Date(2026, 11, 28, 9, 30);
+    for (const locale of ['ar', 'ar-u-nu-arab', 'ar-EG', 'ar-SA-u-ca-gregory', 'ar-MA'])
+        for (const text of [
+            written(locale, { dateStyle: 'short' }), written(locale, { dateStyle: 'medium' }), written(locale, { dateStyle: 'long' }),
+            written(locale, { dateStyle: 'medium', timeStyle: 'short' }), written(locale, { dateStyle: 'short', timeStyle: 'medium', hourCycle: 'h23' }),
+            written(locale, { day: 'numeric', month: 'numeric' }), written(locale, { dateStyle: 'medium' }, later),
+        ]) assert.ok(!(await turned(text)), `${locale} ${JSON.stringify(text)}`);
+});
+test('what must stay left to right still does', async () => {
+    for (const text of [
+        'play.example.test:25565', '192.168.1.10:8080', 'https://example.test/a?b=1', 'admin@example.test', '2001:db8::1',
+        '1.21.4', 'v26.3.6-beta.2', 'Paper 1.21 (build 130)',
+        '/home/container/logs', 'logs/latest.log', 'plugins\\config.yml', '/op Steve', 'say Hello, world!', 'java -Xmx2G -jar server.jar',
+        'crash-2026-12-21_19.42.10-server.txt', '2026-12-23-1.log.gz', 'server.properties',
+        '4.11 MiB', '1.95 GB', '512 MB / 2 GB', '90%', '-5', '-12.5 °C', '+43 660 000',
+        '24/12/2026', '2026-12-24 14:05', '14:05', '[14:49:01] [Server thread/INFO]: Done (1.0s)!',
+    ]) assert.ok(await turned(text), text);
+});
