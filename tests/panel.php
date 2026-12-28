@@ -221,7 +221,9 @@ try {
 
         return $ask('admin', 'POST', "$admin/texts/$code/file", files: ['file' => new UploadedFile('/tmp/langs-import.json', 'languages.json', 'application/json', null, true)]);
     };
+    $is('the file says whose it is', [true, false], [($file['bloxent'] ?? null) === 'languages', isset($file['byteprint'])]);
     $is('the same file changes nothing', 200, $send('de', json_encode($file)));
+    $is('a file from before is taken', 200, $send('de', json_encode(['byteprint' => 'languages'] + array_diff_key($file, ['bloxent' => 0]))));
     $is('only what differs is kept', 1, DB::table('langs_texts')->where('language', 'de')->count());
     $file['texts'] = ['Dashboard' => 'Start', '{} files' => 'kaputt', 'nobody knows this' => 'x', 'Servers' => ['x']];
     $send('de', json_encode($file));
@@ -229,7 +231,7 @@ try {
     $file['texts'] = ['activity:made.up' => 'x', 'activity:server.backup.delete' => 'ohne Namen', 'activity:server.backup.delete_few' => 'x', 'activity:server.file.delete_few' => ':count in :directory'];
     $send('de', json_encode($file));
     $is('log texts in a file', ['taken' => 1, 'refused' => 3], $json());
-    foreach (['nonsense', '[]', '{"byteprint":"languages"}', json_encode(['byteprint' => 'languages', 'language' => 'fr', 'texts' => []])] as $bad) {
+    foreach (['nonsense', '[]', '{"byteprint":"languages"}', '{"bloxent":"languages"}', json_encode(['bloxent' => 'languages', 'language' => 'fr', 'texts' => []])] as $bad) {
         $is('import '.substr($bad, 0, 40), 422, $send('de', $bad));
     }
 

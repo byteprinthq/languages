@@ -207,7 +207,7 @@ final class OwnerController
             $texts[$key] = $done[$key] ?? ($code === 'en' ? self::numbered((string) $key) : '');
         }
 
-        return new JsonResponse(['byteprint' => 'languages', 'language' => $code, 'texts' => $texts], 200, ['Content-Disposition' => 'attachment; filename="languages-'.$code.'.json"'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return new JsonResponse(['bloxent' => 'languages', 'language' => $code, 'texts' => $texts], 200, ['Content-Disposition' => 'attachment; filename="languages-'.$code.'.json"'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     /** Only what differs from ours is kept, so later versions of our texts still arrive. */
@@ -216,7 +216,8 @@ final class OwnerController
         $this->known($code);
         $request->validate(['file' => ['required', 'file', 'max:2048']]);
         $file = json_decode((string) $request->file('file')->get(), true);
-        if (! is_array($file) || ($file['byteprint'] ?? null) !== 'languages' || ! is_array($file['texts'] ?? null)) {
+        // Files from before 1.0.5 say byteprint.
+        if (! is_array($file) || ($file['bloxent'] ?? $file['byteprint'] ?? null) !== 'languages' || ! is_array($file['texts'] ?? null)) {
             throw ValidationException::withMessages(['file' => __('ext-languages::ui.notOurFile')]);
         }
         if (($file['language'] ?? null) !== $code) {

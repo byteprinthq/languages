@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5
+
+- Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are
+- The line "Bloxent by Zrzur" stands on every page of this extension and has to stay: without it the extensions of Bloxent stop until it is back. The panel goes on, and nothing is deleted or sent
+- A fingerprint of its own shows that the extension is ours
+- A language saved as a file carries the new name in it. Files from before are read as well
+
 ## 1.0.4
 
 - In Arabic a date that stands alone, such as the day above a list of logs, is no longer turned left to right and read backwards

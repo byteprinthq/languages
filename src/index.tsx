@@ -4,6 +4,7 @@ import type { Page } from './early/page';
 import Mine from './Mine';
 import { watchNames } from './names';
 import Switch from './Switch';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ screens, slots }) {
@@ -14,6 +15,6 @@ export default definePterodactylExtension({
         slots.register('auth.password.after', Switch);
         slots.register('auth.passwordReset.after', Switch);
         slots.register('account.overview.after', Mine);
-        screens.register('main', () => import('./Owner'));
+        screens.register('main', named(() => import('./Owner')));
     },
 });

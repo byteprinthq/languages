@@ -23,6 +23,7 @@ final class LanguagesProvider extends ExtensionProvider
 
     public function boot(Router $router): void
     {
+        Named::orStop($this->id(), $this->extensionPath());
         $this->loadExtensionTranslations();
         $this->loadExtensionMigrations();
         // Only for our own addresses: routes nobody asks for make every page of the panel slower.
